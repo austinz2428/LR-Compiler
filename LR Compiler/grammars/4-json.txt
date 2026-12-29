@@ -1,0 +1,8 @@
+# name: Lists and records
+# try: { name : [ 1 , 2 , true ] , size : { } }
+Value   -> { Fields } | [ Items ] | num | id | true | false
+Fields  -> empty | Pairs
+Pairs   -> Pairs , Pair | Pair
+Pair    -> id : Value
+Items   -> empty | Values
+Values  -> Values , Value | Value

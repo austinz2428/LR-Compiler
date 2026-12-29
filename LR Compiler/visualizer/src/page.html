@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LR Compiler</title>
+<link rel="icon" href="data:image/svg+xml;base64,/*LOGO*/">
+<meta name="description" content="Write the rules of a small language and watch it compile and run, step by step.">
+<meta property="og:title" content="LR Compiler">
+<meta property="og:image" content="https://raw.githubusercontent.com/austinz2428/LR-Compiler/main/assets/social-preview.png">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="top">
+  <h1><img src="data:image/svg+xml;base64,/*LOGO*/" alt="" width="28" height="28">LR Compiler</h1>
+  <div class="languages" id="languages" role="radiogroup" aria-label="Language"></div>
+</header>
+
+<aside class="side">
+  <section class="rules">
+    <header>
+      <h2 id="rules-title">Rules</h2>
+      <button type="button" class="text-button" id="restore" hidden>Restore original</button>
+      <button type="button" class="text-button" id="edit" aria-pressed="false">Edit</button>
+    </header>
+    <ol id="rules"></ol>
+    <textarea id="grammar" aria-labelledby="rules-title" aria-describedby="grammar-error grammar-help" spellcheck="false" autocapitalize="off" hidden></textarea>
+    <p class="problem" id="grammar-error" role="alert" hidden></p>
+    <p class="help" id="grammar-help" hidden>Names left of an arrow are rules. Everything else is a symbol to read. <code>num</code> matches a number, <code>id</code> a word, <code>empty</code> nothing. After <code>=&gt;</code>, say what a rule does: <code>$1</code> is its first part, and values go on a stack. Instructions: <code>push load store add subtract multiply divide power negate less equal print jump jumpzero</code>.</p>
+    <div id="conflicts"></div>
+  </section>
+  <section class="items" aria-live="off">
+    <h2 id="items-title">State 0</h2>
+    <ul id="items"></ul>
+  </section>
+</aside>
+
+<main>
+  <div class="entry">
+    <label for="input">String</label>
+    <div class="field" id="field">
+      <input id="input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="verdict">
+      <output class="verdict" id="verdict" for="input"></output>
+    </div>
+  </div>
+
+  <div class="stage" id="stage"><svg id="tree" role="img" aria-label="Parse tree"></svg></div>
+
+  <div class="story">
+    <p id="story" aria-live="polite"></p>
+    <div class="stack" id="stack" aria-label="Stack"></div>
+  </div>
+
+  <div class="transport">
+    <button type="button" class="key" id="back" aria-label="Previous step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3 5 8l5.5 5"/></svg></button>
+    <button type="button" class="key play" id="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M5 3v10l8-5z"/><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span id="play-label">Play</span></button>
+    <button type="button" class="key" id="next" aria-label="Next step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3 11 8l-5.5 5"/></svg></button>
+    <div class="timeline"><canvas id="ticks" aria-hidden="true"></canvas><input type="range" id="seek" min="0" step="1" aria-label="Step"></div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="bottom" id="bottom">
+  <section class="paper" aria-label="Parsing table">
+    <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Parsing table, scrollable"><div class="sheet"><table id="table"></table><svg class="marks" id="marks" aria-hidden="true"></svg></div></div>
+  </section>
+  <section class="made" id="made" aria-label="Compiled code and output">
+    <div class="output"><h2>Output</h2><output id="output" for="input"></output></div>
+    <h2 id="code-title">Code</h2>
+    <ol id="code" tabindex="0" aria-labelledby="code-title"></ol>
+  </section>
+  </div>
+</main>
+
+<script type="application/json" id="language-data">/*LANGUAGES*/</script>
+<script type="application/octet-stream" id="engine">/*ENGINE*/</script>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

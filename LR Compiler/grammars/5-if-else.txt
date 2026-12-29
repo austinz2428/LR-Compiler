@@ -1,0 +1,7 @@
+# name: Ambiguous if
+# try: if a then if b then x else y
+# Which "if" does the "else" belong to? This grammar does not say, so one
+# table cell has two possible actions: a shift/reduce conflict.
+Statement -> if id then Statement
+           | if id then Statement else Statement
+           | id
